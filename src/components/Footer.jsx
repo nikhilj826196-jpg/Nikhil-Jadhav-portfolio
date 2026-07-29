@@ -1,10 +1,10 @@
 import { personal, social, navLinks } from "../config/portfolio";
 
 const SOCIALS = [
-  { icon: "fa-brands fa-github",      href: social.github,    cls: "fsc-gh", label: "GitHub"    },
-  { icon: "fa-brands fa-linkedin-in", href: social.linkedin,  cls: "fsc-li", label: "LinkedIn"  },
-  { icon: "fa-brands fa-instagram",   href: social.instagram, cls: "fsc-ig", label: "Instagram" },
-  { icon: "fa-brands fa-whatsapp",    href: social.whatsapp,  cls: "fsc-wa", label: "WhatsApp"  },
+  { icon: "fa-brands fa-github", href: social.github, cls: "fsc-gh", label: "GitHub" },
+  { icon: "fa-brands fa-linkedin-in", href: social.linkedin, cls: "fsc-li", label: "LinkedIn" },
+  { icon: "fa-brands fa-instagram", href: social.instagram, cls: "fsc-ig", label: "Instagram" },
+  { icon: "fa-brands fa-whatsapp", href: social.whatsapp, cls: "fsc-wa", label: "WhatsApp" },
 ];
 
 const NAV_ICONS = {
@@ -16,13 +16,13 @@ const NAV_ICONS = {
 };
 
 const TECH_STACK = [
-  { name: "React JS",   icon: "fa-brands fa-react",      cls: "ftp-react" },
-  { name: "JavaScript", icon: "fa-brands fa-js",         cls: "ftp-js"    },
-  { name: "Node JS",    icon: "fa-brands fa-node-js",   cls: "ftp-node"  },
-  { name: "HTML5",      icon: "fa-brands fa-html5",      cls: "ftp-html5" },
-  { name: "CSS3",       icon: "fa-brands fa-css3-alt",   cls: "ftp-css3"  },
-  { name: "MySQL",      icon: "fa-solid fa-database",    cls: "ftp-mysql" },
-  { name: "Git",        icon: "fa-brands fa-git-alt",    cls: "ftp-git"   },
+  { name: "React JS", icon: "fa-brands fa-react", cls: "ftp-react" },
+  { name: "JavaScript", icon: "fa-brands fa-js", cls: "ftp-js" },
+  { name: "Node JS", icon: "fa-brands fa-node-js", cls: "ftp-node" },
+  { name: "HTML5", icon: "fa-brands fa-html5", cls: "ftp-html5" },
+  { name: "CSS3", icon: "fa-brands fa-css3-alt", cls: "ftp-css3" },
+  { name: "MySQL", icon: "fa-solid fa-database", cls: "ftp-mysql" },
+  { name: "Git", icon: "fa-brands fa-git-alt", cls: "ftp-git" },
 ];
 
 export default function Footer() {
@@ -50,11 +50,9 @@ export default function Footer() {
           {/* Left Brand col */}
           <div className="ft-brand">
             <div className="ft-logo-container">
-              <a href="#home" className="ft-logo-premium">
-                <span className="ft-la">N</span>
-                <span className="ft-lb">J</span>
+              <a href="#home" className="ft-logo-link">
+                <img src="/logo.svg" alt="Nikhil Jadhav Logo" className="ft-logo-img" />
               </a>
-              <div className="ft-logo-accent" />
             </div>
             <div className="ft-brand-role">Full Stack Developer</div>
             <p className="ft-tagline">

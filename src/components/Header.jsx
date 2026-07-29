@@ -49,7 +49,8 @@ export default function Header() {
       <div className="nav-inner">
         {/* Logo */}
         <a href="#home" className="logo" onClick={close}>
-          <span className="la">N</span>J
+          <img src="/favicon.svg" alt="NJ Logo" className="logo-img" />
+          <span className="logo-text">Nikhil <span className="la">Jadhav</span></span>
         </a>
 
         {/* Nav links */}
