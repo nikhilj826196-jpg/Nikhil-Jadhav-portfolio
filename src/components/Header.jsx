@@ -70,7 +70,8 @@ export default function Header() {
 
           {/* Logo */}
           <a href="#home" className="logo" onClick={close}>
-            <span className="la">N</span>J
+            <img src="/favicon.svg" alt="NJ Logo" className="logo-img" />
+            <span className="logo-text">Nikhil <span className="la">Jadhav</span></span>
           </a>
 
           {/* Desktop Nav links */}
@@ -115,7 +116,8 @@ export default function Header() {
         {/* Sidebar header */}
         <div className="sidebar-head">
           <a href="#home" className="logo sidebar-logo" onClick={close}>
-            <span className="la">N</span>J
+            <img src="/favicon.svg" alt="NJ Logo" className="logo-img" />
+            <span className="logo-text">Nikhil <span className="la">Jadhav</span></span>
           </a>
           <button className="sidebar-close" onClick={close} aria-label="Close menu">
             <i className="fa-solid fa-xmark" />
