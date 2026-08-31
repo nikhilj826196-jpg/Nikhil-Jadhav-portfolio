@@ -13,7 +13,7 @@
   animation:floatB 9s ease-in-out infinite
 }
 .hblob-1{width:650px;height:650px;background:var(--primary);top:-25%;right:-8%;animation-delay:0s}
-.hblob-2{width:500px;height:500px;background:#60a5fa;bottom:-15%;left:-12%;animation-delay:-4.5s}
+.hblob-2{width:500px;height:500px;background:var(--primary-m);bottom:-15%;left:-12%;animation-delay:-4.5s}
 .hblob-3{width:320px;height:320px;background:#818cf8;top:50%;left:42%;opacity:.05;animation-delay:-2s}
 .hero-dots{
   position:absolute;inset:0;

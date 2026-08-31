@@ -114,7 +114,7 @@
 /* Gradient NJ text */
 .ft-logo-premium .ft-la,
 .ft-logo-premium .ft-lb {
-  background: linear-gradient(135deg, #60a5fa 0%, #2563eb 55%, #ffffff 100%);
+  background: linear-gradient(135deg, var(--primary-m) 0%, var(--primary) 55%, #ffffff 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   background-clip: text;
   filter: drop-shadow(0 0 8px rgba(96,165,250,.35));
@@ -123,7 +123,7 @@
 /* Animated accent line */
 .ft-logo-accent {
   width: 28px; height: 3px; border-radius: 2px;
-  background: linear-gradient(90deg, #60a5fa, #2563eb);
+  background: linear-gradient(90deg, var(--primary-m), var(--primary));
   margin-top: 12px;
   position: relative; overflow: hidden;
 }
@@ -210,7 +210,7 @@
   color: #fff; box-shadow: 0 10px 25px -5px rgba(0,0,0,.3);
 }
 .ft-link-icon { font-size: .85rem; color: #38bdf8; transition: var(--tb); width: 14px; text-align: center; }
-.ft-link-card:hover .ft-link-icon { transform: translateX(5px) scale(1.2); color: #60a5fa; }
+.ft-link-card:hover .ft-link-icon { transform: translateX(5px) scale(1.2); color: var(--primary-m); }
 .ft-link-text { position: relative; }
 .ft-link-text::after {
   content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px;
@@ -276,4 +276,4 @@
 .footer-bottom { padding: 0 0 3rem; display: flex; align-items: center; justify-content: center; text-align: center; }
 .ft-copy { color: #8494a7; font-size: .88rem; letter-spacing: .02em; line-height: 1.6; }
 .ft-copy a { color: #94a3b8; font-weight: 500; transition: var(--tx); }
-.ft-copy a:hover { color: #60a5fa; }
+.ft-copy a:hover { color: var(--primary-m); }

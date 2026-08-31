@@ -5,6 +5,7 @@
 /* ---- VARIABLES ---- */
 :root {
   --primary: #2563eb;
+  --primary-m: #60a5fa;
   --primary-h: #1d4ed8;
   --primary-d: #1e40af;
   --primary-l: #eff6ff;
@@ -52,7 +53,7 @@ button{border:none;cursor:pointer;background:none;font-family:inherit}
 /* ---- SCROLL PROGRESS BAR ---- */
 .scroll-progress{
   position:fixed;top:0;left:0;height:3px;
-  background:linear-gradient(90deg,var(--primary),#60a5fa,var(--primary));
+  background:linear-gradient(90deg,var(--primary),var(--primary-m),var(--primary));
   background-size:200% 100%;
   animation:shimmer 2s linear infinite;
   transition:width .1s ease-out;z-index:9999
@@ -80,7 +81,7 @@ button{border:none;cursor:pointer;background:none;font-family:inherit}
 }
 .accent-bar{
   width:50px;height:4px;
-  background:linear-gradient(90deg,var(--primary),#60a5fa);
+  background:linear-gradient(90deg,var(--primary),var(--primary-m));
   border-radius:2px;margin:0 auto
 }
 
@@ -123,7 +124,7 @@ button{border:none;cursor:pointer;background:none;font-family:inherit}
 
 /* ---- TEXT GRADIENT ---- */
 .text-grad{
-  background:linear-gradient(135deg,var(--primary) 0%,#60a5fa 50%,var(--primary-d) 100%);
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-m) 50%,var(--primary-d) 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
 }
 

@@ -97,7 +97,7 @@
   height: 2.5px;
   background: linear-gradient(
     90deg,
-    #2563eb 0%, #60a5fa 30%, #a78bfa 55%, #38bdf8 78%, #2563eb 100%
+    var(--primary) 0%, var(--primary-m) 30%, #a78bfa 55%, #38bdf8 78%, var(--primary) 100%
   );
   background-size: 220% 100%;
   border-radius: 20px 20px 0 0;
@@ -176,7 +176,7 @@
 
 /* ── Icon gradient variants ── */
 .ico-h { background: linear-gradient(135deg,#ff6b35,#e34f26); color:#fff; box-shadow:0 4px 14px rgba(227,79,38,.28); }
-.ico-c { background: linear-gradient(135deg,#60a5fa,#264de4); color:#fff; box-shadow:0 4px 14px rgba(38,77,228,.28); }
+.ico-c { background: linear-gradient(135deg,var(--primary-m),var(--primary)); color:#fff; box-shadow:0 4px 14px var(--primary-glow); }
 .ico-j { background: linear-gradient(135deg,#fde68a,#f59e0b); color:#92400e; box-shadow:0 4px 14px rgba(245,158,11,.28); }
 .ico-r { background: linear-gradient(135deg,#67e8f9,#0891b2); color:#fff; box-shadow:0 4px 14px rgba(8,145,178,.28); }
 .ico-n { background: linear-gradient(135deg,#86efac,#3c873a); color:#fff; box-shadow:0 4px 14px rgba(60,135,58,.28); }
@@ -279,7 +279,7 @@
   height: 100%;
   width: 0;                      /* triggered by .sk-card.vis */
   border-radius: 999px;
-  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  background: linear-gradient(90deg, var(--primary), var(--primary-m));
   background-size: 200% 100%;
   position: relative;
   transition: width 1.1s cubic-bezier(.4, 0, .2, 1) .25s;

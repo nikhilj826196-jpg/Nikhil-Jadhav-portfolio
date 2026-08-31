@@ -5,6 +5,7 @@
 
 @import './styles/base.css';       /* Variables, Reset, Buttons, Animations */
 @import './styles/navbar.css';     /* Navigation bar */
+@import './styles/sidebar.css';    /* Sidebar off-canvas menu */
 @import './styles/hero.css';       /* Hero section */
 @import './styles/about.css';      /* About section */
 @import './styles/skills.css';     /* Skills section */

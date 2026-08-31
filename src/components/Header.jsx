@@ -2,6 +2,14 @@ import { useState, useEffect } from "react";
 import { navLinks } from "../config/portfolio";
 import ThemeSelector from "./ThemeSelector";
 
+const navIcons = {
+  Home: "fa-solid fa-house-chimney",
+  About: "fa-solid fa-user",
+  Skills: "fa-solid fa-laptop-code",
+  Projects: "fa-solid fa-briefcase",
+  Contact: "fa-solid fa-envelope",
+};
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -26,7 +34,7 @@ export default function Header() {
     const handleResize = () => {
       if (window.innerWidth > 992) {
         setOpen(false);
-        document.body.style.overflow = "";
+        document.body.classList.remove("sidebar-open");
       }
     };
     window.addEventListener("resize", handleResize);
@@ -35,63 +43,117 @@ export default function Header() {
 
   const close = () => {
     setOpen(false);
-    document.body.style.overflow = "";
+    document.body.classList.remove("sidebar-open");
   };
 
   const toggle = () => {
     const next = !open;
     setOpen(next);
-    document.body.style.overflow = next ? "hidden" : "";
+    if (next) {
+      document.body.classList.add("sidebar-open");
+    } else {
+      document.body.classList.remove("sidebar-open");
+    }
   };
 
   return (
-    <header className={`navbar${scrolled ? " scrolled" : ""}`}>
-      <div className="nav-inner">
-        {/* Logo */}
-        <a href="#home" className="logo" onClick={close}>
-          <span className="la">N</span>J
-        </a>
+    <>
+      {/* Sidebar backdrop — dims & blurs the page behind the sidebar */}
+      <div
+        className={`sidebar-backdrop${open ? " visible" : ""}`}
+        onClick={close}
+        aria-hidden="true"
+      />
 
-        {/* Nav links */}
-        <nav className={`nav-drawer${open ? " open" : ""}`} aria-label="Main navigation">
-          <ul className="nav-links">
-            {navLinks.map((item) => (
-              <li key={item}>
+      <header className={`navbar${scrolled ? " scrolled" : ""}`}>
+        <div className="nav-inner">
+
+          {/* Logo */}
+          <a href="#home" className="logo" onClick={close}>
+            <span className="la">N</span>J
+          </a>
+
+          {/* Desktop Nav links */}
+          <nav className="nav-desktop" aria-label="Main navigation">
+            <ul className="nav-links">
+              {navLinks.map((item) => (
+                <li key={item}>
+                  <a
+                    href={`#${item.toLowerCase()}`}
+                    className={`nav-link${active === item.toLowerCase() ? " active" : ""}`}
+                    onClick={close}
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Right actions */}
+          <div className="nav-right">
+            <ThemeSelector />
+            <a href="#contact" className="btn btn-p btn-sm nav-hire-btn" onClick={close}>
+              Hire Me
+            </a>
+            <button
+              className={`burger${open ? " open" : ""}`}
+              onClick={toggle}
+              aria-label="Toggle sidebar menu"
+              aria-expanded={open}
+            >
+              <span className="bbar" />
+              <span className="bbar" />
+              <span className="bbar" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Sidebar drawer — slides in from the right */}
+      <aside className={`nav-sidebar${open ? " open" : ""}`} aria-label="Sidebar navigation">
+        {/* Sidebar header */}
+        <div className="sidebar-head">
+          <a href="#home" className="logo sidebar-logo" onClick={close}>
+            <span className="la">N</span>J
+          </a>
+          <button className="sidebar-close" onClick={close} aria-label="Close menu">
+            <i className="fa-solid fa-xmark" />
+          </button>
+        </div>
+
+        {/* Sidebar nav links */}
+        <nav className="sidebar-nav">
+          <ul className="sidebar-links">
+            {navLinks.map((item, i) => (
+              <li key={item} style={{ "--i": i }}>
                 <a
                   href={`#${item.toLowerCase()}`}
-                  className={`nav-link${active === item.toLowerCase() ? " active" : ""}`}
+                  className={`sidebar-link${active === item.toLowerCase() ? " active" : ""}`}
                   onClick={close}
                 >
-                  {item}
+                  <span className="sidebar-link-icon">
+                    <i className={navIcons[item] || "fa-solid fa-circle"} />
+                  </span>
+                  <span className="sidebar-link-text">{item}</span>
+                  <span className="sidebar-link-arrow">
+                    <i className="fa-solid fa-arrow-right" />
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
-          <div className="nav-drawer-footer">
-            <a href="#contact" className="btn btn-p btn-mobile-hire" onClick={close}>
-              Hire Me
-            </a>
-          </div>
         </nav>
 
-        {/* Right actions */}
-        <div className="nav-right">
-          <ThemeSelector />
-          <a href="#contact" className="btn btn-p btn-sm" onClick={close}>
+        {/* Sidebar footer */}
+        <div className="sidebar-footer">
+          <a href="#contact" className="btn btn-p sidebar-hire-btn" onClick={close}>
+            <i className="fa-solid fa-paper-plane" />
             Hire Me
           </a>
-          <button
-            className={`burger${open ? " open" : ""}`}
-            onClick={toggle}
-            aria-label="Toggle menu"
-            aria-expanded={open}
-          >
-            <span className="bbar" />
-            <span className="bbar" />
-            <span className="bbar" />
-          </button>
+          <p className="sidebar-tagline">Let's build something great.</p>
         </div>
-      </div>
-    </header>
+      </aside>
+    </>
   );
 }

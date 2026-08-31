@@ -106,7 +106,7 @@
 }
 .about-divider{
   width:60px;height:3px;
-  background:linear-gradient(90deg,var(--primary),#60a5fa);
+  background:linear-gradient(90deg,var(--primary),var(--primary-m));
   border-radius:20px;margin-bottom:1.4rem
 }
 .about-p{
