@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { navLinks } from "../config/portfolio";
 import ThemeSelector from "./ThemeSelector";
+import BrandLogo from "./BrandLogo";
 
 const navIcons = {
   Home: "fa-solid fa-house-chimney",
@@ -69,9 +70,8 @@ export default function Header() {
         <div className="nav-inner">
 
           {/* Logo */}
-          <a href="#home" className="logo" onClick={close}>
-            <img src="/favicon.svg" alt="NJ Logo" className="logo-img" />
-            <span className="logo-text">Nikhil <span className="la">Jadhav</span></span>
+          <a href="#home" className="logo" onClick={close} aria-label="Nikhil Jadhav - Home">
+            <BrandLogo />
           </a>
 
           {/* Desktop Nav links */}
@@ -115,9 +115,8 @@ export default function Header() {
       <aside className={`nav-sidebar${open ? " open" : ""}`} aria-label="Sidebar navigation">
         {/* Sidebar header */}
         <div className="sidebar-head">
-          <a href="#home" className="logo sidebar-logo" onClick={close}>
-            <img src="/favicon.svg" alt="NJ Logo" className="logo-img" />
-            <span className="logo-text">Nikhil <span className="la">Jadhav</span></span>
+          <a href="#home" className="logo sidebar-logo" onClick={close} aria-label="Nikhil Jadhav - Home">
+            <BrandLogo />
           </a>
           <button className="sidebar-close" onClick={close} aria-label="Close menu">
             <i className="fa-solid fa-xmark" />
